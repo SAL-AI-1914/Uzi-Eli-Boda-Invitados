@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Uzi & Eli — Nuestra Boda</title>
+  <style>
+    :root{
+      /* Purple derived to match the floral/purple tones in the artwork */
+      --brand-purple: #6b2b6b;
+      --brand-purple-dark: #541f54;
+      --muted: #f6f5f3;
+      --text: #222;
+      --card-bg: #fff;
+      --max-width: 1100px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg, #faf9fb 0%, #f2f1f4 100%);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    .container{
+      max-width: var(--max-width);
+      margin: 28px auto;
+      background: var(--card-bg);
+      box-shadow: 0 8px 30px rgba(25,25,25,0.08);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    /* Floral top border */
+    .hero{
+      position: relative;
+      padding-top: 260px; /* room for floral artwork */
+      background: white;
+    }
+    .floral{
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 240px;
+      background-image: url("assets/floral_border.png");
+      background-repeat: no-repeat;
+      background-position: top center;
+      background-size: cover;
+      filter: saturate(1.05);
+      pointer-events: none;
+    }
+
+    .hero-inner{
+      display:flex;
+      gap: 28px;
+      align-items: center;
+      padding: 36px;
+    }
+
+    /* logo square with matching purple background */
+    .logo-square{
+      width: 220px;
+      height: 220px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--brand-purple), var(--brand-purple-dark));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow: 0 8px 30px rgba(107,43,107,0.25), inset 0 -6px 18px rgba(0,0,0,0.08);
+      flex: 0 0 220px;
+    }
+    .logo-square img{
+      max-width: 78%;
+      max-height: 78%;
+      object-fit: contain;
+      display:block;
+      filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+      background: transparent;
+    }
+
+    .headline{
+      flex: 1;
+      min-width: 200px;
+    }
+    .title{
+      margin:0 0 12px 0;
+      font-size: 34px;
+      letter-spacing: 0.6px;
+    }
+    .sub{
+      margin:0 0 18px 0;
+      color:#5b5b5b;
+    }
+
+    .guest-panel{
+      display:flex;
+      gap: 20px;
+      padding: 0 36px 36px 36px;
+      flex-wrap:wrap;
+    }
+    .guest-list{
+      flex: 1 1 640px;
+      min-width: 280px;
+      max-height: 420px;
+      overflow:auto;
+      border-radius: 10px;
+      border: 1px solid #eee;
+      padding: 18px;
+      background: linear-gradient(180deg, #fff, #fbfbfc);
+    }
+    .guest-list h3{
+      margin:0 0 10px 0;
+      font-size: 18px;
+    }
+    .guest-list ul{
+      margin:0;
+      padding:0 0 0 18px;
+      list-style: disc;
+    }
+    .guest-list li{ margin:6px 0; font-size: 15px; color:#333 }
+
+    /* small info card */
+    .info-card{
+      width: 260px;
+      min-width: 240px;
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px;
+      border: 1px solid #eee;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.03);
+      height: 420px;
+      overflow:auto;
+    }
+    .info-card p{ margin:0 0 8px 0; color:#444; font-size:14px; }
+
+    /* responsive */
+    @media (max-width:900px){
+      .hero-inner{flex-direction:column; align-items:flex-start;}
+      .logo-square{width:160px;height:160px;}
+      .guest-panel{padding: 0 18px 24px 18px;}
+      .info-card{width:100%}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="floral" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="logo-square" role="img" aria-label="Uzi & Eli logo on purple square">
+          <!-- Ensure this file exists at assets/uzi_eli_logo.png -->
+          <img src="assets/uzi_eli_logo.png" alt="UZI & ELI logo" />
+        </div>
+
+        <div class="headline">
+          <h1 class="title">UZI & ELI</h1>
+          <p class="sub">Nuestra boda — Lista de invitados</p>
+          <p style="margin-top:10px;color:#666;font-size:14px">
+            Aquí tienes la lista de invitados extraída del PDF. Si quieres una versión imprimible o descargar como PDF, dime y lo preparo.
+          </p>
+        </div>
+      </div>
+
+      <div class="guest-panel">
+        <div class="guest-list" id="guest-list">
+          <h3>Invitados</h3>
+          <ul>
+            <!-- Sample: I included all names extracted from the PDF below. You can edit or filter -->
+            <li><strong>Aguilar</strong>
+              <ul>
+                <li>Erik Aguilar</li>
+                <li>Marlene Aguilar</li>
+                <li>Yasmin Aguilar</li>
+              </ul>
+            </li>
+            <li><strong>Angon</strong>
+              <ul>
+                <li>Abel Angon (Encargado de sonido, Salón del Reino)</li>
+                <li>Esposa de Abel Angon</li>
+                <li>Sebastián Angon</li>
+                <li>Mamá de Abel Angon</li>
+                <li>Hermana de Abel Angon</li>
+              </ul>
+            </li>
+
+            <!-- The rest of the list continues... (for brevity I'll include the rest programmatically in a simple block below) -->
+          </ul>
+
+          <!-- Programmatic full list injection (if you prefer paste the names manually). The script below will append the entire list that follows. -->
+        </div>
+
+        <div class="info-card">
+          <h4 style="margin-top:0">Notas</h4>
+          <p>- Logo sits on a purple square matching the floral tones.</p>
+          <p>- To adjust the purple, edit <code>--brand-purple</code> and <code>--brand-purple-dark</code> in the style :root.</p>
+          <p>- If you want a downloadable PDF or separate printable version, I can create one for you.</p>
+          <p style="font-size:13px;color:#666;margin-top:10px">Files expected in ./assets/:<br>
+            - uzi_eli_logo.png (logo)<br>
+            - floral_border.png (top floral artwork)
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    /* If you want the full list auto-injected (was extracted from the PDF),
+       you can paste the big array here. Example below demonstrates usage. */
+
+    const listContainer = document.getElementById('guest-list');
+
+    const grouped = {
+      "Aguilar":["Erik Aguilar","Marlene Aguilar","Yasmin Aguilar"],
+      "Angon":["Abel Angon (Encargado de sonido, Salón del Reino)","Esposa de Abel Angon","Sebastián Angon","Mamá de Abel Angon","Hermana de Abel Angon"],
+      "Aquino":["Abigail Aquino"],
+      "Asuncion":["Georgina Asuncion y Mama (Lidia Rodriguez)"],
+      "Balcazar":["Fernando Balcazar","Lourdes De Balcazar","Abdiel Balcazar"],
+      "Ballinas":["Jorge Ballinas (Director)","Mama de Jorge Ballinas","Tía de Jorge Ballinas"],
+      "Beas":["Salvador Beas"],
+      "Becerra":["Azael Becerra"],
+      "Bravo":["Raquel Bravo","Eunice Bravo","Rosa Bravo","Esperanza Bravo","Samahi Bravo","Jesus Bravo","Priscy De Bravo","Obed Bravo","Herminda Bravo"],
+      "Calix to":["Minerva Calixto"],
+      "Carrasco":["Jorge Carrasco (Oración de inicio de salón; Acarreo)","Laura de Carrasco"],
+      "Carreón":["Matilde Carreón"],
+      "Castelán":["Vicky Castelan + MAMÁ","Alejandro y Gudelia Castelan"],
+      "Castillo":["Rogelio Castillo (2 pases)"],
+      "Chavez":["Armando Chavez","Angelica De Chavez"],
+      "Cortez":["Manuel Cortez","Lucy De Cortez","Jorim Cortez (Recepcion)","Micalita Cortez"],
+      "Cruz":["Tomas Cruz","Amayrani Cruz (Ayudante de arreglar el salon)"],
+      "Farciet":["Rodolfo y Rosa Farciet"],
+      "Flores":["Raquel Flores","Ezequiel (Esposo de Raquel)","Bal Flores","Silvia de Flores","Gamaliel y Norma Flores (Nathan y Obed, Yahir, Rosa Hijos)"],
+      "Gabriel":["Moisés Gabriel (Presidente, Salón del Reino; Encargado)","Eli Monse de Gabriel"],
+      "Galdames":["Martita Galdames"],
+      "García":["Keren García","Cristian Garcia + Esposa","Gema García","Ramiro García","Adela García","Lucía García + Esposo e Hijo","Juan Garcia","Olivia De Garcia","Paola Garcia (Ayudante de arreglar el salon)","Abigail Garcia"],
+      "Gordillo":["Edgar Gordillo (Discurso/Boda)"],
+      "Gonzalez":["Lael Gonzalez (MUSICA)"],
+      "Gutierrez":["Zamantha Gutierrez","Lucy De Gutierrez"],
+      "Guzmán":["Melissa Guzmán"],
+      "Hernández":["Lupita Hernández","Ramira De Hernandez","Roberto Hernandez","Alma Hernandez","Diana Hernandez (Ayudante de arreglar el salon)","Miguel Angel Hernandez","Miguel Hernandez","Angel Hernandez","Yolanda de Hernandez","Ismael Hernandez","Nayeli Hernandez","Margarito Hernandez +1"],
+      "Herrera":["Mirella Herrera"],
+      "Huerta":["Rosa Huerta","Laura Huerta","Elías Huerta (Acarreo camioneta) +2"],
+      "Infante":["Abner Infante (Encargado de invitados, puerta principal de salón de eventos).","Abira, Infante (Oracion de inicio de evento y comida) e interprete de senas)","Claudia De Infante","Cristina De Infante","Crisoforo Infante +Esposa"],
+      "Kispe":["Persi Kispe","Elvia de Kispe"],
+      "López":["Marta López","Ruperto Lopez (+Nieto Samuel)","Enguedi Lopez"],
+      "Marmolejo":["Rocío Marmolejo"],
+      "Martínez":["Isidro Martínez","Eileen Martínez","Kenneth Martínez","Alan Martínez","Rosa Martínez + Esposo","Cristian & Ceilene MArtínez"],
+      "Mendez":["Raymundo Mendez","Lulys de Mendez"],
+      "Morales":["Rosy Morales","Sobrino De Rosy Morales","Rufino Morales (Sonido)","Maria De Morales","Stephanie Iyari Morales (Encargada de Arreglos)","Yuridia Morales"],
+      "Moreno":["Danny Moreno","Esposa de Danny"],
+      "Márquez":["Urbano Márquez","Elia Márquez","Abisay Márquez","Nahomy Márquez","Denise Márquez","Daniel Márquez","Nayeli Márquez","Levita Márquez","Isaías Márquez","Virginia Márquez","Gabby Márquez +Elvis (Esposo de Gaby)"],
+      "Maza":["Luis Maza (Encargado de arreglar el salón, trabajo rudo)","Rubi De Maza","Cristal Maza"],
+      "Ojeda":["Benjamin Ojeda +Amigo","Paty Ojeda"],
+      "Osorio":["Xóchitl Beatriz Osorio"],
+      "Peña":["Diana Peña","Irasema Peña"],
+      "Pérez":["Eloy Pérez","Virginia Pérez","Nadia Pérez","Omar Pérez","Mercedes Pérez","Esposo de Mercedes"],
+      "Ramos":["Luis Ramos"],
+      "Ramírez":["Julia Ramírez","Carmen Ramírez","Sra. Ramírez (Mamá de Jorge Ballinas)","Roxy Ramírez + 2 y Mama (4 total)","Jose Ramirez","Sandra Ramírez","Macario Ramírez +Esposa","Yesimiel Ramirez","Jamin Ramirez","Armando Ramírez","Jael Ramirez"],
+      "Reyes":["Familia Reyes (4)"],
+      "Rodolfo":["Rosa Rodolfo"],
+      "Rodríguez":["Juan Rodríguez","Michelle Rodríguez"],
+      "Rojas":["Fortino Rojas","Mary Lou de Rojas"],
+      "Romero":["Nadia Romero"],
+      "Roque":["Sem Roque","Abner Roque","Kimberly Roque"],
+      "Ríos":["Carolina Ríos","José Luis Ríos","Naidelin Ríos"],
+      "Santiago":["Anthony Santiago"],
+      "Trujillo":["Issac (Interprete Senas) y Yidah Trujillo","Abraham y Abigail Trujillo"],
+      "Vazquez":["Rolando Vazquez (Acarreo)","Elizabeth De Vazquez","Jael Vazquez"],
+      "Vega":["Orlando Vega"],
+      "Velazquez":["Blanca De Velazques","Hector Velazquez"],
+      "Vidals":["Rocío Vidals"],
+      "Villalba":["Juana Villalba","Anita Villalba (Ayudante de arreglar el salón)","Miguel Villalba (Pastel)"],
+      "Villegas":["Ignacio Villegas"],
+      "Sin apellido (ordenado por nombre)":["Aridai + Esposo Bemjamin","Elías H.","Lydia","Marbella (Ayudante de arreglar el salon)","Mayren (Ayudante de arreglar el salon)","Noa","Rosalía + Esposo","Sofia","Uziel + Esposa"]
+    };
+
+    // Append the grouped items to the guest-list element
+    const ul = document.createElement('ul');
+    Object.keys(grouped).forEach(family => {
+      const li = document.createElement('li');
+      li.innerHTML = `<strong>${family}</strong>`;
+      const inner = document.createElement('ul');
+      grouped[family].forEach(person => {
+        const pLi = document.createElement('li');
+        pLi.textContent = person;
+        inner.appendChild(pLi);
+      });
+      li.appendChild(inner);
+      ul.appendChild(li);
+    });
+
+    // replace the short sample list with the full list
+    const existing = listContainer.querySelector('ul');
+    if (existing) existing.remove();
+    listContainer.appendChild(ul);
+  </script>
+</body>
+</html>
